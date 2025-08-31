@@ -6,6 +6,7 @@ import Logs from "@/components/logs";
 import { useEffect, useRef, useState, useCallback } from "react";
 import { INSTRUCTIONS, TOOLS } from "@/lib/config";
 import { BASE_URL, MODEL } from "@/lib/constants";
+import Deck from "@/components/deck";
 
 type ToolCallOutput = {
   response: string;
@@ -257,6 +258,7 @@ export default function App() {
           type: "session.update",
           session: {
             tools: TOOLS,
+            "tool_choice":"required",
             instructions: INSTRUCTIONS,
           },
         };
@@ -288,7 +290,8 @@ export default function App() {
 
   return (
     <div className="relative size-full">
-      <Scene toolCall={toolCall} />
+      <Deck toolCall={toolCall} />
+
       <Controls
         handleConnectClick={handleConnectClick}
         handleMicToggleClick={handleMicToggleClick}
